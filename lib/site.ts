@@ -21,7 +21,7 @@ export const site = {
   // Displayed on the site. Form submissions are delivered to CONTACT_TO_EMAIL instead.
   // Phone is still a placeholder.
   contact: {
-    email: "ibrahim@aurumnorthstudio.com",
+    email: "arumnorth@gmail.com",
     phone: "+1 (000) 000-0000",
   },
   // Add real profiles here, e.g. { label: "LinkedIn", href: "https://linkedin.com/in/..." }.
