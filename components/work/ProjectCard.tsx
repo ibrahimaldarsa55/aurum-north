@@ -30,6 +30,18 @@ export function ProjectCard({ project }: { project: Project }) {
             </Link>
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-muted">{project.summary}</p>
+          {project.highlights && (
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Highlights">
+              {project.highlights.map((h) => (
+                <li
+                  key={h}
+                  className="rounded-full border border-gold/30 bg-gold/[0.06] px-3 py-1 text-xs leading-snug text-white/80"
+                >
+                  {h}
+                </li>
+              ))}
+            </ul>
+          )}
           {project.liveUrl && (
             <a
               href={project.liveUrl}
@@ -37,7 +49,7 @@ export function ProjectCard({ project }: { project: Project }) {
               rel="noopener noreferrer"
               className="relative z-10 mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold to-gold-light px-5 py-2.5 text-sm font-semibold text-ink shadow-[0_10px_30px_-12px_rgba(198,161,91,0.6)] transition-all duration-500 ease-luxe hover:-translate-y-0.5 hover:shadow-[0_14px_40px_-10px_rgba(229,201,139,0.75)]"
             >
-              View Live Concept
+              {project.liveLabel ?? "View Live Concept"}
               <ExternalLink aria-hidden className="size-4" />
               <span className="sr-only">(opens in a new tab)</span>
             </a>

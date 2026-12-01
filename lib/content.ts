@@ -241,7 +241,7 @@ export const process = [
 /* Concept projects                                                    */
 /* ------------------------------------------------------------------ */
 
-export type ProjectVariant = "automotive" | "luxury" | "corporate";
+export type ProjectVariant = "automotive" | "luxury" | "corporate" | "horology";
 
 export type Project = {
   slug: string;
@@ -256,9 +256,51 @@ export type Project = {
   palette: { name: string; hex: string }[];
   /** Optional link to a live, deployed version of the concept. Opens in a new tab. */
   liveUrl?: string;
+  /** Label for the live link button. Defaults to "View Live Concept". */
+  liveLabel?: string;
+  /** Optional headline capabilities shown as chips on the project card. */
+  highlights?: string[];
 };
 
 export const projects: Project[] = [
+  {
+    slug: "vespera-horology",
+    variant: "horology",
+    name: "Vespera Horology — Caliber 01",
+    liveUrl: "https://vespera-3d-flagship.vercel.app",
+    liveLabel: "Launch Live 3D Experience",
+    category: "3D Interactive Experience · Luxury horology flagship",
+    summary:
+      "A real-time 3D flagship for a fictional Swiss-inspired watch house: a fully procedural Three.js tourbillon you can orbit, take apart and configure live, right in the browser.",
+    highlights: [
+      "Real-time Three.js / WebGL tourbillon configurator",
+      "Exploded-view engineering toggle",
+      "Live material studio: 18K Gold · Grade-5 Titanium · Obsidian DLC",
+      "Custom caseback engraving preview",
+    ],
+    brief:
+      "Create a flagship launch experience for a fictional haute-horlogerie maison releasing a 150-piece flying tourbillon. Product photography alone can't convey a mechanism this intricate, so the watch itself has to become the interface: explorable, configurable and fast on any device.",
+    approach: [
+      "A procedurally modelled watch, from the fluted bezel and sapphire dome to the beating tourbillon, built in code with zero external 3D assets",
+      "Physically based metals that blend smoothly between 18K Gold, Grade-5 Titanium and Obsidian DLC in real time",
+      "An exploded-view toggle that separates crystal, bezel, dial, movement and caseback with floating technical callouts",
+      "A live price configurator and caseback engraving that update the 3D model as the client types",
+    ],
+    features: [
+      "360° orbit studio with touch & pinch controls",
+      "Exploded-view engineering toggle",
+      "Live material & dial studio",
+      "Caseback engraving preview",
+      "Live CAD price calculator",
+      "Private allocation reservation drawer",
+    ],
+    stack: ["Next.js (App Router)", "Three.js · React Three Fiber · drei", "Tailwind CSS", "Vercel edge hosting"],
+    palette: [
+      { name: "Obsidian", hex: "#070709" },
+      { name: "Champagne Gold", hex: "#D4AF37" },
+      { name: "Titanium", hex: "#A9AEB4" },
+    ],
+  },
   {
     slug: "luxury-ecommerce",
     variant: "luxury",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ExternalLink } from "lucide-react";
 import { getProject, projects } from "@/lib/content";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTASection } from "@/components/sections/CTASection";
@@ -46,6 +46,18 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             <p className="mt-6 text-xs tracking-[0.25em] text-gold uppercase">{project.category}</p>
             <h1 className="mt-4 font-display text-5xl leading-[1.02] font-medium sm:text-7xl">{project.name}</h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{project.summary}</p>
+            {project.liveUrl && project.liveLabel && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold to-gold-light px-6 py-3 text-sm font-semibold text-ink shadow-[0_10px_30px_-12px_rgba(198,161,91,0.6)] transition-all duration-500 ease-luxe hover:-translate-y-0.5 hover:shadow-[0_14px_40px_-10px_rgba(229,201,139,0.75)]"
+              >
+                {project.liveLabel}
+                <ExternalLink aria-hidden className="size-4" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            )}
           </Reveal>
           <Reveal delay={0.15} className="mt-16">
             <div className="rounded-2xl bg-gradient-to-b from-gold/40 to-transparent p-px">
