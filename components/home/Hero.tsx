@@ -61,7 +61,7 @@ export function Hero() {
             transition={{ duration: 1, delay: 0.4, ease }}
           >
             <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
-              <Button href={site.bookingUrl}>Start your project</Button>
+              <Button href="/contact">Start your project</Button>
               <span className="text-xs tracking-wide text-white/60">Projects from $1,200</span>
             </div>
             <Button href="/work" variant="ghost">

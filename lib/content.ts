@@ -398,7 +398,7 @@ export const differences: { icon: LucideIcon; kicker: string; title: string; bod
     icon: MonitorPlay,
     kicker: "Risk-free preview",
     title: "See Your New Homepage Live Before You Pay",
-    body: "Reserved for verified business owners and decision-makers: book a quick 10-minute discovery call and we will build a custom, clickable prototype of your new homepage and interactive quote flow before you commit a single dollar.",
+    body: "Reserved for verified business owners and decision-makers. Start with a short form or a quick call — your choice. We will build a custom, clickable prototype of your new homepage and interactive quote flow before you commit a single dollar.",
   },
   {
     icon: MousePointerClick,
@@ -426,8 +426,11 @@ export function getProject(slug: string) {
 /* Contact form options                                                */
 /* ------------------------------------------------------------------ */
 
-/** Contact-form option for the free homepage preview. Links can preselect it via ?service=. */
+/** Contact-form option that the "Request Your Free Live Preview" buttons preselect. */
 export const freePreviewOption = "Free Homepage Preview";
+
+/** Link to the contact form with the free homepage preview preselected. */
+export const freePreviewHref = `/contact?service=${encodeURIComponent(freePreviewOption)}`;
 
 /** Grouped "Service required" options. Links can preselect any of these via ?service=. */
 export const serviceOptionGroups: { label: string; options: string[] }[] = [

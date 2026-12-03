@@ -1,7 +1,7 @@
-import { differences, launchGuaranteeTerms } from "@/lib/content";
-import { site } from "@/lib/site";
+import { differences, freePreviewHref, launchGuaranteeTerms } from "@/lib/content";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import { BookCallLink } from "@/components/ui/BookCallLink";
 
 /** Pricing-page callout for the Aurum North guarantees. Copy comes from `differences` in lib/content.ts. */
 export function GuaranteeBanner() {
@@ -19,8 +19,9 @@ export function GuaranteeBanner() {
                 <h2 id="guarantee-heading" className="mt-5 font-display text-3xl leading-[1.1] font-medium text-balance text-white sm:text-4xl">
                   See it before you pay. <span className="text-gold-gradient italic">Launch in 14 days.</span>
                 </h2>
-                <div className="mt-8">
-                  <Button href={site.bookingUrl}>Request Your Free Live Preview</Button>
+                <div className="mt-8 flex flex-col items-start gap-4">
+                  <Button href={freePreviewHref}>Request Your Free Live Preview</Button>
+                  <BookCallLink />
                 </div>
               </div>
 

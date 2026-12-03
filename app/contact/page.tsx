@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Clock, Mail, MapPin } from "lucide-react";
+import { CalendarDays, Clock, Mail, MapPin } from "lucide-react";
 import { site } from "@/lib/site";
 import { isContactConfigured } from "@/lib/contact";
 import { PageHero } from "@/components/sections/PageHero";
@@ -30,7 +30,7 @@ export default function ContactPage() {
             Let&apos;s talk about <span className="text-gold-gradient italic">your project.</span>
           </>
         }
-        intro="Share a few details and we'll get back to you with thoughtful next steps. Every enquiry is read personally by the founder."
+        intro="Fill in the form, email us, or book a quick call — whichever suits you. Every enquiry is read personally by the founder."
       />
 
       <section className="py-20 sm:py-28">
@@ -49,6 +49,18 @@ export default function ContactPage() {
                   <Mail aria-hidden className="size-5 shrink-0 text-gold" />
                   <a href={`mailto:${site.contact.email}`} className="text-white/85 transition-colors hover:text-gold-light">
                     {site.contact.email}
+                  </a>
+                </li>
+                <li className="flex gap-4">
+                  <CalendarDays aria-hidden className="size-5 shrink-0 text-gold" />
+                  <a
+                    href={site.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/85 transition-colors hover:text-gold-light"
+                  >
+                    Book a 10-min call
+                    <span className="block text-muted">Pick a time that suits you</span>
                   </a>
                 </li>
                 <li className="flex gap-4">
