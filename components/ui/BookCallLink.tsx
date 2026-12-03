@@ -13,7 +13,7 @@ export function BookCallLink({ className = "" }: { className?: string }) {
       <CalendarDays aria-hidden className="size-4 text-gold" />
       <span>
         Prefer to talk?{" "}
-        <span className="text-gold underline-offset-4 transition-colors group-hover:text-gold-light group-hover:underline">
+        <span className="font-medium text-gold underline-offset-4 transition-colors group-hover:text-gold-light group-hover:underline">
           Book a 10-min call
         </span>
       </span>
