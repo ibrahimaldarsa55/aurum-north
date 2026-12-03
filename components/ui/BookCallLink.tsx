@@ -8,10 +8,15 @@ export function BookCallLink({ className = "" }: { className?: string }) {
       href={site.bookingUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-gold-light ${className}`}
+      className={`group inline-flex items-center gap-2 text-base text-white/70 ${className}`}
     >
       <CalendarDays aria-hidden className="size-4 text-gold" />
-      Prefer to talk? Book a 10-min call
+      <span>
+        Prefer to talk?{" "}
+        <span className="text-gold underline-offset-4 transition-colors group-hover:text-gold-light group-hover:underline">
+          Book a 10-min call
+        </span>
+      </span>
     </a>
   );
 }
