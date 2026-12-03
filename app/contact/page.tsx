@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const steps = [
   "We review your enquiry and any references you share.",
-  "We reply to arrange a short discovery call.",
+  "We reply within 1 business day — by email, or on a quick call if you prefer.",
   "You receive a clear proposal with scope, timeline and investment.",
 ];
 

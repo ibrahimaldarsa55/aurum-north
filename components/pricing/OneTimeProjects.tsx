@@ -60,7 +60,7 @@ export function OneTimeProjects() {
       </ul>
       <p className="mt-8 text-center text-xs text-muted">
         Starting prices in {pricingMeta.currency}, plus applicable taxes. Every build is quoted precisely after a
-        short discovery call. You own the finished project once it&apos;s paid in full.
+        short form or quick call — your choice. You own the finished project once it&apos;s paid in full.
       </p>
     </>
   );
