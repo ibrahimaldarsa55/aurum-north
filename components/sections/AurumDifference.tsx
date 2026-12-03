@@ -1,4 +1,5 @@
-import { differences, freePreviewHref, launchGuaranteeTerms } from "@/lib/content";
+import { differences, launchGuaranteeTerms } from "@/lib/content";
+import { site } from "@/lib/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
@@ -45,7 +46,7 @@ export function AurumDifference() {
         </ol>
 
         <Reveal delay={0.2} className="mt-14 flex flex-col items-center gap-4 text-center">
-          <Button href={freePreviewHref}>Request Your Free Live Preview</Button>
+          <Button href={site.bookingUrl}>Request Your Free Live Preview</Button>
           <p className="text-xs text-muted">10-minute call · No payment details · No obligation</p>
         </Reveal>
       </div>

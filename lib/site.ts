@@ -24,6 +24,9 @@ export const site = {
     email: "arumnorth@gmail.com",
     phone: "+1 (000) 000-0000",
   },
+  // Booking link used by every "Request Your Free Live Preview", "Book a consultation" and
+  // "Start a project" button. Opens in a new tab.
+  bookingUrl: "https://cal.com/yourname/free-preview",
   // Add real profiles here, e.g. { label: "LinkedIn", href: "https://linkedin.com/in/..." }.
   // The footer's "Follow" column only appears when this list has entries.
   socials: [] as { label: string; href: string }[],

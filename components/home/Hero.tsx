@@ -55,12 +55,15 @@ export function Hero() {
           </motion.p>
 
           <motion.div
-            className="mt-10 flex flex-col gap-4 sm:flex-row"
+            className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.4, ease }}
           >
-            <Button href="/contact">Start your project</Button>
+            <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
+              <Button href={site.bookingUrl}>Start your project</Button>
+              <span className="text-xs tracking-wide text-white/60">Projects from $1,200</span>
+            </div>
             <Button href="/work" variant="ghost">
               Explore our concepts
             </Button>

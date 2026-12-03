@@ -1,4 +1,5 @@
-import { differences, freePreviewHref, launchGuaranteeTerms } from "@/lib/content";
+import { differences, launchGuaranteeTerms } from "@/lib/content";
+import { site } from "@/lib/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 
@@ -19,7 +20,7 @@ export function GuaranteeBanner() {
                   See it before you pay. <span className="text-gold-gradient italic">Launch in 14 days.</span>
                 </h2>
                 <div className="mt-8">
-                  <Button href={freePreviewHref}>Request Your Free Live Preview</Button>
+                  <Button href={site.bookingUrl}>Request Your Free Live Preview</Button>
                 </div>
               </div>
 

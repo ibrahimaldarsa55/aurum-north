@@ -20,8 +20,9 @@ const variants = {
 };
 
 export function Button({ href, children, variant = "primary", className = "", icon = true }: ButtonProps) {
-  return (
-    <Link href={href} className={`${base} ${variants[variant]} ${className}`}>
+  const classes = `${base} ${variants[variant]} ${className}`;
+  const content = (
+    <>
       <span>{children}</span>
       {icon && (
         <ArrowUpRight
@@ -29,6 +30,21 @@ export function Button({ href, children, variant = "primary", className = "", ic
           className="size-4 transition-transform duration-500 ease-luxe group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
       )}
+    </>
+  );
+
+  // External links (e.g. the booking link) open in a new tab.
+  if (/^https?:\/\//.test(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} className={classes}>
+      {content}
     </Link>
   );
 }

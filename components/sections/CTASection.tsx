@@ -29,7 +29,7 @@ export function CTASection({
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{body}</p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button href="/contact">Book a consultation</Button>
+              <Button href={site.bookingUrl}>Book a consultation</Button>
               <a
                 href={`mailto:${site.contact.email}`}
                 className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-gold-light"

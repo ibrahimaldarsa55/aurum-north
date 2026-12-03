@@ -426,11 +426,8 @@ export function getProject(slug: string) {
 /* Contact form options                                                */
 /* ------------------------------------------------------------------ */
 
-/** Contact-form option that the "Request Your Free Live Preview" buttons preselect. */
+/** Contact-form option for the free homepage preview. Links can preselect it via ?service=. */
 export const freePreviewOption = "Free Homepage Preview";
-
-/** Link to the contact form with the free homepage preview preselected. */
-export const freePreviewHref = `/contact?service=${encodeURIComponent(freePreviewOption)}`;
 
 /** Grouped "Service required" options. Links can preselect any of these via ?service=. */
 export const serviceOptionGroups: { label: string; options: string[] }[] = [
