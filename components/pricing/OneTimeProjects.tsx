@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
-import { buildOptionLabel, formatAmount, pricingMeta, projectBuilds } from "@/lib/pricing";
+import { projectBuilds } from "@/lib/pricing";
 import { Reveal } from "@/components/ui/Reveal";
+import { CurrencyCode, DisplayPrice } from "@/components/pricing/Price";
 
 /**
  * Three one-off build cards. Prices and inclusions come from lib/pricing.ts.
@@ -26,9 +27,8 @@ export function OneTimeProjects() {
               <p className="mt-3 text-sm leading-relaxed text-muted">{b.description}</p>
 
               <p className="mt-8 text-[0.65rem] font-semibold tracking-[0.25em] text-white/50 uppercase">Starting at</p>
-              <p className="mt-2 flex items-baseline gap-2">
-                <span className="font-display text-5xl leading-none text-gold-gradient">{formatAmount(b.startingAt)}</span>
-                <span className="text-sm font-semibold text-white/80">{pricingMeta.currency}</span>
+              <p className="mt-2">
+                <DisplayPrice price={b.startingAt} className="font-display text-5xl leading-none text-gold-gradient" />
               </p>
               <p className="mt-2 text-xs text-white/50">One-time · no subscription required</p>
 
@@ -47,7 +47,7 @@ export function OneTimeProjects() {
 
               <div className="self-end pt-10">
                 <Link
-                  href={`/contact?service=${encodeURIComponent(buildOptionLabel(b))}`}
+                  href={`/contact?service=build-${b.id}`}
                   className="group/btn inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold to-gold-light px-6 py-3.5 text-sm font-semibold text-ink transition-all duration-500 ease-luxe hover:shadow-[0_14px_50px_-10px_rgba(229,201,139,0.75)]"
                 >
                   Request a Project Quote
@@ -59,7 +59,7 @@ export function OneTimeProjects() {
         ))}
       </ul>
       <p className="mt-8 text-center text-xs text-muted">
-        Starting prices in {pricingMeta.currency}, plus applicable taxes. Every build is quoted precisely after a
+        Starting prices in <CurrencyCode />, plus applicable taxes. Every build is quoted precisely after a
         short form or quick call — your choice. You own the finished project once it&apos;s paid in full.
       </p>
     </>

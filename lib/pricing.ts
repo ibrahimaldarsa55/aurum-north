@@ -1,19 +1,42 @@
 /**
  * Pricing & plans — the single source of truth.
  * Edit prices, inclusions and limits here; the Pricing page, home preview,
- * comparison table and contact form all read from this file.
+ * comparison table, services page, hero and contact form all read from this file.
  */
 
+/* ------------------------------------------------------------------ */
+/* Currencies                                                           */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Currencies offered by the switcher, in display order. Prices are fixed
+ * (not live exchange rates) — set each one by hand below.
+ */
+export const currencies = ["CAD", "USD", "EUR"] as const;
+export type Currency = (typeof currencies)[number];
+
+/** Shown to visitors who haven't picked a currency yet. */
+export const defaultCurrency: Currency = "CAD";
+
+/** Prefix shown before every amount. Never a bare "$". */
+export const currencySymbols: Record<Currency, string> = {
+  CAD: "CA$",
+  USD: "US$",
+  EUR: "€",
+};
+
+/** A fixed price in every supported currency. */
+export type Money = Record<Currency, number>;
+
 export const pricingMeta = {
-  currency: "USD",
-  taxNote: "All prices in USD, plus applicable taxes.",
   billingNote: "Billed monthly. No long-term contract — cancel with 30 days' notice.",
 };
 
 export type Plan = {
   id: "starter" | "professional" | "premium";
   name: string;
-  price: number; // per month, USD
+  /** Per month, in each currency. */
+  price: Money;
   tagline: string;
   idealFor: string;
   featured?: boolean;
@@ -27,7 +50,7 @@ export const plans: Plan[] = [
   {
     id: "starter",
     name: "Starter",
-    price: 99,
+    price: { CAD: 139, USD: 99, EUR: 89 },
     tagline: "Essential care to keep your website secure and up to date.",
     idealFor: "Brochure websites that rarely change",
     includes: [
@@ -46,7 +69,7 @@ export const plans: Plan[] = [
   {
     id: "professional",
     name: "Professional",
-    price: 199,
+    price: { CAD: 275, USD: 199, EUR: 179 },
     tagline: "Proactive care plus hands-on content updates every month.",
     idealFor: "Growing businesses that update their site regularly",
     featured: true,
@@ -67,7 +90,7 @@ export const plans: Plan[] = [
   {
     id: "premium",
     name: "Premium",
-    price: 349,
+    price: { CAD: 479, USD: 349, EUR: 319 },
     tagline: "Complete peace of mind with performance monitoring and expanded support.",
     idealFor: "Revenue-critical sites and online stores",
     includes: [
@@ -116,8 +139,8 @@ export const planTerms = [
 export type ProjectBuild = {
   id: "business-website" | "ecommerce-store" | "brand-design";
   title: string;
-  /** Starting price in USD. Edit here — cards, contact form and page copy update automatically. */
-  startingAt: number;
+  /** Starting price in each currency. Edit here — cards, contact form and page copy update automatically. */
+  startingAt: Money;
   description: string;
   includes: string[];
 };
@@ -126,7 +149,7 @@ export const projectBuilds: ProjectBuild[] = [
   {
     id: "business-website",
     title: "Business & Service Website",
-    startingAt: 1500,
+    startingAt: { CAD: 2050, USD: 1500, EUR: 1400 },
     description: "A bespoke website that presents your business with authority and turns visitors into enquiries.",
     includes: [
       "Custom design tailored to your brand",
@@ -138,7 +161,7 @@ export const projectBuilds: ProjectBuild[] = [
   {
     id: "ecommerce-store",
     title: "E-Commerce & Shopify Store",
-    startingAt: 2800,
+    startingAt: { CAD: 3850, USD: 2800, EUR: 2600 },
     description: "An elegant online store engineered to showcase your products and convert on every device.",
     includes: [
       "Custom storefront design",
@@ -150,18 +173,45 @@ export const projectBuilds: ProjectBuild[] = [
   {
     id: "brand-design",
     title: "Brand & UI/UX Design",
-    startingAt: 1200,
+    startingAt: { CAD: 1650, USD: 1200, EUR: 1100 },
     description: "A distinctive identity and interface system that makes your business instantly recognisable.",
     includes: ["Visual identity", "Design system", "High-converting page layouts"],
   },
 ];
 
-/** Contact-form option for a build, e.g. "Business & Service Website (from $1,500 USD)". */
-export function buildOptionLabel(b: ProjectBuild) {
-  return `${b.title} (from ${formatPrice(b.startingAt)})`;
+/** Contact-form option for a build, e.g. "Business & Service Website (from CA$2,050)". */
+export function buildOptionLabel(b: ProjectBuild, currency: Currency) {
+  return `${b.title} (from ${formatPrice(b.startingAt, currency)})`;
 }
 
-export const lowestBuildPrice = Math.min(...projectBuilds.map((b) => b.startingAt));
+/** The cheapest build's starting price, in each currency. */
+export const lowestBuildPrice = Object.fromEntries(
+  currencies.map((c) => [c, Math.min(...projectBuilds.map((b) => b.startingAt[c]))]),
+) as Money;
+
+/* ------------------------------------------------------------------ */
+/* Contact-form budget ranges                                           */
+/* ------------------------------------------------------------------ */
+
+export type BudgetRange = { id: string; min: Money | null; max: Money | null };
+
+/**
+ * Budget choices on the contact form. `null` = no limit on that side.
+ * Each currency has its own rounded bounds; edit them freely.
+ */
+export const budgetRanges: BudgetRange[] = [
+  { id: "under-3k", min: null, max: { CAD: 4000, USD: 3000, EUR: 2800 } },
+  { id: "3k-7.5k", min: { CAD: 4000, USD: 3000, EUR: 2800 }, max: { CAD: 10000, USD: 7500, EUR: 7000 } },
+  { id: "7.5k-15k", min: { CAD: 10000, USD: 7500, EUR: 7000 }, max: { CAD: 20000, USD: 15000, EUR: 14000 } },
+  { id: "15k-plus", min: { CAD: 20000, USD: 15000, EUR: 14000 }, max: null },
+];
+
+/** e.g. "Under CA$4,000", "CA$4,000 – CA$10,000", "CA$20,000+". */
+export function budgetRangeLabel(r: BudgetRange, currency: Currency) {
+  if (r.min && r.max) return `${formatPrice(r.min, currency)} – ${formatPrice(r.max, currency)}`;
+  if (r.max) return `Under ${formatPrice(r.max, currency)}`;
+  return `${formatPrice(r.min!, currency)}+`;
+}
 
 export const pricingFaqs = [
   {
@@ -186,18 +236,17 @@ export const pricingFaqs = [
   },
 ];
 
-/** Amount only, e.g. "$99". Use where "USD" is shown separately next to it. */
-export function formatAmount(n: number) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: pricingMeta.currency,
-    maximumFractionDigits: 0,
-  }).format(n);
+/** Amount without the prefix, e.g. "1,650". Pair it with `currencySymbols[currency]`. */
+export function formatAmount(price: Money, currency: Currency) {
+  return price[currency].toLocaleString("en-US");
 }
 
-/** Amount with currency code, e.g. "$99 USD". */
-export function formatPrice(n: number) {
-  return `${formatAmount(n)} ${pricingMeta.currency}`;
+/** Amount with its currency prefix, e.g. "CA$1,650", "US$1,200", "€1,100". */
+export function formatPrice(price: Money, currency: Currency) {
+  return `${currencySymbols[currency]}${formatAmount(price, currency)}`;
 }
 
-export const planOptionLabels = plans.map((p) => `Care plan — ${p.name} (${formatPrice(p.price)}/mo)`);
+/** Contact-form option for a care plan, e.g. "Care plan — Starter (CA$139/mo)". */
+export function planOptionLabel(p: Plan, currency: Currency) {
+  return `Care plan — ${p.name} (${formatPrice(p.price, currency)}/mo)`;
+}

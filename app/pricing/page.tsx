@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
-import { formatPrice, lowestBuildPrice, planTerms, plans, pricingFaqs } from "@/lib/pricing";
+import { defaultCurrency, formatPrice, lowestBuildPrice, planTerms, plans, pricingFaqs } from "@/lib/pricing";
+import { CurrencySwitcher } from "@/components/pricing/CurrencySwitcher";
+import { Price } from "@/components/pricing/Price";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTASection } from "@/components/sections/CTASection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -12,7 +14,7 @@ import { GuaranteeBanner } from "@/components/pricing/GuaranteeBanner";
 
 export const metadata: Metadata = {
   title: "Pricing & Plans",
-  description: `One-time website, Shopify and brand design builds from ${formatPrice(lowestBuildPrice)}, plus optional monthly care plans from ${formatPrice(plans[0].price)}/month.`,
+  description: `One-time website, Shopify and brand design builds from ${formatPrice(lowestBuildPrice, defaultCurrency)}, plus optional monthly care plans from ${formatPrice(plans[0].price, defaultCurrency)}/month.`,
 };
 
 export default function PricingPage() {
@@ -27,17 +29,21 @@ export default function PricingPage() {
         }
         intro="Two simple ways to work with us: commission a one-time project, and — if you'd like — keep it performing with a monthly care plan. A subscription is never required."
       >
-        <Reveal delay={0.15} className="mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
+        <Reveal delay={0.1} className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <span className="text-[0.65rem] font-semibold tracking-[0.25em] text-white/50 uppercase">Show prices in</span>
+          <CurrencySwitcher />
+        </Reveal>
+        <Reveal delay={0.15} className="mt-8 grid max-w-3xl gap-4 sm:grid-cols-2">
           <a href="#projects" className="card-surface group p-6 transition-colors hover:border-gold/40">
             <p className="text-xs tracking-[0.2em] text-gold uppercase">01 · One-time project builds</p>
             <p className="mt-2 text-sm text-white/80">
-              From {formatPrice(lowestBuildPrice)}. Websites, stores and brand design — no subscription needed.
+              From <Price price={lowestBuildPrice} />. Websites, stores and brand design — no subscription needed.
             </p>
           </a>
           <a href="#plans" className="card-surface group p-6 transition-colors hover:border-gold/40">
             <p className="text-xs tracking-[0.2em] text-gold uppercase">02 · Monthly care plans</p>
             <p className="mt-2 text-sm text-white/80">
-              From {formatPrice(plans[0].price)}/month. Maintenance, security, updates and support.
+              From <Price price={plans[0].price} />/month. Maintenance, security, updates and support.
             </p>
           </a>
         </Reveal>

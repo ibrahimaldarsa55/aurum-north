@@ -5,6 +5,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { CTASection } from "@/components/sections/CTASection";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import { PriceText } from "@/components/pricing/Price";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -51,7 +52,9 @@ export default function ServicesPage() {
                 <h2 id={`${s.id}-title`} className="mt-8 font-display text-4xl font-medium text-white sm:text-5xl">
                   {s.title}
                 </h2>
-                <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg">{s.intro}</p>
+                <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg">
+                  <PriceText text={s.intro} />
+                </p>
                 <div className="mt-8">
                   {s.id === "maintenance" ? (
                     <Button href="/pricing#plans" variant="ghost">
@@ -83,7 +86,7 @@ export default function ServicesPage() {
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {s.deliverables.map((d) => (
                       <li key={d} className="rounded-full border border-line bg-ink px-3.5 py-1.5 text-xs text-white/75">
-                        {d}
+                        <PriceText text={d} />
                       </li>
                     ))}
                   </ul>

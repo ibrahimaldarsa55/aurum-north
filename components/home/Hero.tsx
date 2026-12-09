@@ -5,6 +5,8 @@ import { useRef } from "react";
 import { site } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 import { ProjectMockup } from "@/components/work/ProjectMockup";
+import { Price } from "@/components/pricing/Price";
+import { lowestBuildPrice } from "@/lib/pricing";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -62,7 +64,7 @@ export function Hero() {
           >
             <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
               <Button href="/contact">Start your project</Button>
-              <span className="text-xs tracking-wide text-white/60">Projects from $1,200</span>
+              <span className="text-xs tracking-wide text-white/60">Projects from <Price price={lowestBuildPrice} /></span>
             </div>
             <Button href="/work" variant="ghost">
               Explore our concepts

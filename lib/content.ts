@@ -27,7 +27,15 @@ import {
   MousePointerClick,
   type LucideIcon,
 } from "lucide-react";
-import { buildOptionLabel, formatPrice, planOptionLabels, plans, projectBuilds } from "./pricing";
+import {
+  budgetRangeLabel,
+  budgetRanges,
+  buildOptionLabel,
+  planOptionLabel,
+  plans,
+  projectBuilds,
+  type Currency,
+} from "./pricing";
 
 /* ------------------------------------------------------------------ */
 /* Industries                                                          */
@@ -146,14 +154,14 @@ export const services: Service[] = [
     short:
       "Ongoing care that keeps your site secure, fast and current — so you can focus on running your business.",
     intro:
-      `Launch is the beginning, not the end. Our monthly care plans cover updates, backups, security, monitoring, performance and content changes, keeping your website healthy as your business evolves. Plans start at ${formatPrice(plans[0].price)}/month — see Pricing for full details.`,
+      `Launch is the beginning, not the end. Our monthly care plans cover updates, backups, security, monitoring, performance and content changes, keeping your website healthy as your business evolves. Plans start at {lowestPlan}/month — see Pricing for full details.`,
     benefits: [
       "Regular updates and security patches",
       "Backups and uptime monitoring",
       "Performance and speed optimization",
       "Priority help with content and small changes",
     ],
-    deliverables: [...plans.map((p) => `${p.name} · ${formatPrice(p.price)}/mo`), "Month-to-month"],
+    deliverables: [...plans.map((p) => `${p.name} · {plan:${p.id}}/mo`), "Month-to-month"],
   },
 ];
 
@@ -432,21 +440,35 @@ export const freePreviewOption = "Free Homepage Preview";
 /** Link to the contact form with the free homepage preview preselected. */
 export const freePreviewHref = `/contact?service=${encodeURIComponent(freePreviewOption)}`;
 
-/** Grouped "Service required" options. Links can preselect any of these via ?service=. */
-export const serviceOptionGroups: { label: string; options: string[] }[] = [
-  { label: "Free offers", options: [freePreviewOption] },
-  { label: "One-time project builds", options: projectBuilds.map(buildOptionLabel) },
-  { label: "Services", options: services.filter((s) => s.id !== "maintenance").map((s) => s.title) },
-  { label: "Monthly care plans", options: planOptionLabels },
-  { label: "Other", options: ["Not sure yet"] },
-];
+/**
+ * A form option. `value` is stable across currencies (links use it via ?service=);
+ * `label` is what's shown and what's sent with the enquiry, in the selected currency.
+ */
+export type FormOption = { value: string; label: string };
 
-export const serviceOptions = serviceOptionGroups.flatMap((g) => g.options);
+const plain = (text: string): FormOption => ({ value: text, label: text });
 
-export const budgetOptions = [
-  "Under $3,000",
-  "$3,000 – $7,500",
-  "$7,500 – $15,000",
-  "$15,000+",
-  "Not sure yet",
-];
+/** Grouped "Service required" options, priced in the given currency. Links preselect via ?service=<value>. */
+export function serviceOptionGroups(currency: Currency): { label: string; options: FormOption[] }[] {
+  return [
+    { label: "Free offers", options: [plain(freePreviewOption)] },
+    {
+      label: "One-time project builds",
+      options: projectBuilds.map((b) => ({ value: `build-${b.id}`, label: buildOptionLabel(b, currency) })),
+    },
+    { label: "Services", options: services.filter((s) => s.id !== "maintenance").map((s) => plain(s.title)) },
+    {
+      label: "Monthly care plans",
+      options: plans.map((p) => ({ value: `plan-${p.id}`, label: planOptionLabel(p, currency) })),
+    },
+    { label: "Other", options: [plain("Not sure yet")] },
+  ];
+}
+
+/** Budget options in the given currency. Ranges are set in lib/pricing.ts. */
+export function budgetOptions(currency: Currency): FormOption[] {
+  return [
+    ...budgetRanges.map((r) => ({ value: r.id, label: budgetRangeLabel(r, currency) })),
+    plain("Not sure yet"),
+  ];
+}

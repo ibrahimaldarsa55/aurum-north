@@ -4,8 +4,11 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Info, LoaderCircle, Mail, Send } from "lucide-react";
-import { budgetOptions, serviceOptionGroups, serviceOptions } from "@/lib/content";
+import { budgetOptions, serviceOptionGroups, type FormOption } from "@/lib/content";
+import { currencies } from "@/lib/pricing";
+import { useCurrency } from "@/lib/currency";
 import { site } from "@/lib/site";
+import { CurrencySwitcher } from "@/components/pricing/CurrencySwitcher";
 
 type Status = "idle" | "sending" | "sent" | "error" | "unconfigured";
 
@@ -32,10 +35,30 @@ function mailtoHref(f: Fields) {
   return `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+/**
+ * Resolve ?service= to an option value. Accepts the stable value (e.g. "plan-starter")
+ * or a full label in any currency, so older shared links keep working.
+ */
+function presetService(preset: string | null) {
+  if (!preset) return "";
+  for (const c of currencies) {
+    for (const g of serviceOptionGroups(c)) {
+      const match = g.options.find((o) => o.value === preset || o.label === preset);
+      if (match) return match.value;
+    }
+  }
+  return "";
+}
+
+const labelFor = (options: FormOption[], value: string) => options.find((o) => o.value === value)?.label ?? value;
+
 export function ContactForm({ configured }: { configured: boolean }) {
   const params = useSearchParams();
-  const preset = params.get("service");
-  const initialService = preset && serviceOptions.includes(preset) ? preset : "";
+  const initialService = presetService(params.get("service"));
+
+  const currency = useCurrency();
+  const serviceGroups = serviceOptionGroups(currency);
+  const budgets = budgetOptions(currency);
 
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -48,6 +71,14 @@ export function ContactForm({ configured }: { configured: boolean }) {
     details: "",
   });
 
+  // Form state keeps stable option values; the enquiry is sent with the labels in the
+  // currency the visitor is viewing, e.g. "Care plan — Starter (CA$139/mo)".
+  const submitted: Fields = {
+    ...fields,
+    service: labelFor(serviceGroups.flatMap((g) => g.options), fields.service),
+    budget: labelFor(budgets, fields.budget),
+  };
+
   const update = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setFields((f) => ({ ...f, [k]: e.target.value }));
 
@@ -57,7 +88,7 @@ export function ContactForm({ configured }: { configured: boolean }) {
 
     // No email service connected: hand the enquiry to the visitor's email app instead.
     if (!configured) {
-      window.location.href = mailtoHref(fields);
+      window.location.assign(mailtoHref(submitted));
       setStatus("unconfigured");
       return;
     }
@@ -68,7 +99,7 @@ export function ContactForm({ configured }: { configured: boolean }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, company_website: honeypot }),
+        body: JSON.stringify({ ...submitted, company_website: honeypot }),
       });
       if (res.ok) {
         setStatus("sent");
@@ -146,10 +177,15 @@ export function ContactForm({ configured }: { configured: boolean }) {
           />
         </Field>
         <Field label="Service required" htmlFor="service" className="sm:col-span-2">
-          <Select id="service" value={fields.service} onChange={update("service")} groups={serviceOptionGroups} />
+          <Select id="service" value={fields.service} onChange={update("service")} groups={serviceGroups} />
         </Field>
-        <Field label="Project budget (USD)" htmlFor="budget" className="sm:col-span-2">
-          <Select id="budget" value={fields.budget} onChange={update("budget")} options={budgetOptions} />
+        <Field
+          label={`Project budget (${currency})`}
+          htmlFor="budget"
+          className="sm:col-span-2"
+          aside={<CurrencySwitcher size="sm" />}
+        >
+          <Select id="budget" value={fields.budget} onChange={update("budget")} options={budgets} />
         </Field>
         <Field label="Project details" htmlFor="details" required className="sm:col-span-2">
           <textarea
@@ -178,7 +214,7 @@ export function ContactForm({ configured }: { configured: boolean }) {
             ) : (
               <>
                 If your email app didn&apos;t open, write to us directly at{" "}
-                <a className="underline underline-offset-4" href={mailtoHref(fields)}>
+                <a className="underline underline-offset-4" href={mailtoHref(submitted)}>
                   {site.contact.email}
                 </a>
                 .
@@ -221,25 +257,38 @@ function Field({
   htmlFor,
   required,
   className = "",
+  aside,
   children,
 }: {
   label: string;
   htmlFor: string;
   required?: boolean;
   className?: string;
+  /** Optional control shown at the right of the label row (e.g. the currency switcher). */
+  aside?: React.ReactNode;
   children: React.ReactNode;
 }) {
+  const labelEl = (
+    <label htmlFor={htmlFor} className="block text-xs font-semibold tracking-[0.18em] text-white/70 uppercase">
+      {label}
+      {required && (
+        <span className="text-gold" aria-hidden>
+          {" "}
+          *
+        </span>
+      )}
+    </label>
+  );
   return (
     <div className={className}>
-      <label htmlFor={htmlFor} className="mb-2.5 block text-xs font-semibold tracking-[0.18em] text-white/70 uppercase">
-        {label}
-        {required && (
-          <span className="text-gold" aria-hidden>
-            {" "}
-            *
-          </span>
-        )}
-      </label>
+      {aside ? (
+        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+          {labelEl}
+          {aside}
+        </div>
+      ) : (
+        <div className="mb-2.5">{labelEl}</div>
+      )}
       {children}
     </div>
   );
@@ -255,13 +304,13 @@ function Select({
   id: string;
   value: string;
   onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
-  options?: readonly string[];
-  groups?: readonly { label: string; options: readonly string[] }[];
+  options?: readonly FormOption[];
+  groups?: readonly { label: string; options: readonly FormOption[] }[];
 }) {
-  const renderOptions = (list: readonly string[]) =>
+  const renderOptions = (list: readonly FormOption[]) =>
     list.map((o) => (
-      <option key={o} value={o} className="bg-ink-2">
-        {o}
+      <option key={o.value} value={o.value} className="bg-ink-2">
+        {o.label}
       </option>
     ));
 

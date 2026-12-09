@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ArrowUpRight, Check, Minus } from "lucide-react";
-import { formatAmount, planOptionLabels, plans, pricingMeta } from "@/lib/pricing";
+import { plans, pricingMeta } from "@/lib/pricing";
 import { Reveal } from "@/components/ui/Reveal";
+import { CurrencyCode, DisplayPrice } from "@/components/pricing/Price";
 
+/** Contact link with this plan preselected. Uses the plan id, so it works in any currency. */
 export function planContactHref(index: number) {
-  return `/contact?service=${encodeURIComponent(planOptionLabels[index])}`;
+  return `/contact?service=plan-${plans[index].id}`;
 }
 
 /**
@@ -50,10 +52,8 @@ export function PlanCards({ compact = false }: { compact?: boolean }) {
               <p className="mt-3 text-sm leading-relaxed text-muted">{plan.tagline}</p>
               {/* 3 */}
               <p className="mt-8 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="font-display text-6xl leading-none text-gold-gradient">{formatAmount(plan.price)}</span>
-                <span className="text-sm text-muted">
-                  <span className="font-semibold text-white/80">{pricingMeta.currency}</span> / month
-                </span>
+                <DisplayPrice price={plan.price} className="font-display text-6xl leading-none text-gold-gradient" />
+                <span className="text-sm text-muted">/ month</span>
               </p>
               {/* 4 */}
               <p className="mt-3 text-xs tracking-[0.15em] text-white/50 uppercase">{plan.idealFor}</p>
@@ -108,7 +108,7 @@ export function PlanCards({ compact = false }: { compact?: boolean }) {
         ))}
       </ul>
       <p className="mt-8 text-center text-xs text-muted">
-        {pricingMeta.taxNote} {pricingMeta.billingNote}
+        All prices in <CurrencyCode />, plus applicable taxes. {pricingMeta.billingNote}
       </p>
     </>
   );

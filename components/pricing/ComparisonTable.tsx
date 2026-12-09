@@ -1,6 +1,7 @@
 import { Check, Minus } from "lucide-react";
-import { comparison, formatPrice, plans } from "@/lib/pricing";
+import { comparison, plans } from "@/lib/pricing";
 import { Reveal } from "@/components/ui/Reveal";
+import { Price } from "@/components/pricing/Price";
 
 function Cell({ value }: { value: string | boolean }) {
   if (value === true)
@@ -39,7 +40,7 @@ export function ComparisonTable() {
                   className={`p-5 text-center sm:p-6 ${p.featured ? "bg-gold/[0.07]" : ""}`}
                 >
                   <span className="block font-display text-xl text-white">{p.name}</span>
-                  <span className="text-xs text-gold">{formatPrice(p.price)}/mo</span>
+                  <span className="text-xs text-gold"><Price price={p.price} />/mo</span>
                 </th>
               ))}
             </tr>
